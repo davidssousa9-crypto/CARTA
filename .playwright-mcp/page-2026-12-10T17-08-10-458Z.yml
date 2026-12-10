@@ -1,0 +1,15 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - region "Oi, maria !!! Você quer acessar este site?" [ref=e3]:
+      - paragraph [ref=e4]: uma perguntinha
+      - generic [ref=e5]:
+        - heading "Oi, maria !!! Você quer acessar este site?" [level=1] [ref=e6]:
+          - generic [ref=e7]: Oi, maria !!!
+          - generic [ref=e9]: Você quer acessar este site?
+        - paragraph [ref=e11]: Prometo que vale a pena. É só escolher com o coração.
+        - generic [ref=e12]:
+          - button "Sim, quero acessar" [ref=e13] [cursor=pointer]:
+            - generic [ref=e14]: Sim
+          - button "Não" [ref=e18] [cursor=pointer]
+        - paragraph [ref=e23]
+  - paragraph [aria-hidden] [ref=e24]: feito com carinho

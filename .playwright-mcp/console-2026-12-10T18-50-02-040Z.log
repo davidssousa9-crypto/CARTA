@@ -1,0 +1,5 @@
+[     102ms] ReferenceError: drawLeaf is not defined
+    at drawSunflower (http://127.0.0.1:8765/autismo:936:9)
+    at drawScene (http://127.0.0.1:8765/autismo:1108:11)
+    at resize (http://127.0.0.1:8765/autismo:1409:9)
+    at HTMLDocument.init (http://127.0.0.1:8765/autismo:1439:9)

@@ -1,0 +1,436 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caminho dos Girassóis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#8fc4f5}
+body{font-family:"Poppins",system-ui,sans-serif;color:#fff;cursor:default;user-select:none;overflow-x:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 55%,rgba(207,233,255,.9),rgba(207,233,255,0) 65%)}
+#spacer{position:relative;height:800vh;pointer-events:none}
+#sentinel{position:absolute;left:0;top:89.06%;width:1px;height:1px}
+
+.quote{position:fixed;left:50%;top:42%;width:min(820px,88vw);text-align:center;font-size:clamp(22px,3.2vw,44px);font-weight:600;line-height:1.25;opacity:0;text-shadow:0 2px 16px rgba(20,40,100,.55);z-index:2;pointer-events:none;will-change:opacity,transform}
+
+#end{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+body.show #end{opacity:1}
+.clearing{position:absolute;left:50%;top:50%;width:90vw;height:34vh;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,255,255,.38),rgba(255,255,255,0) 70%)}
+.head{position:absolute;top:14vh;left:0;right:0;text-align:center;padding:0 18px}
+.title{font-weight:800;font-size:clamp(28px,4.6vw,64px);line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(20,40,100,.5)}
+.sub{margin-top:12px;font-size:clamp(15px,1.5vw,20px);font-weight:400;text-shadow:0 2px 12px rgba(20,40,100,.5)}
+.dinos{position:absolute;bottom:8vh;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:clamp(8px,2vw,30px);filter:blur(.6px)}
+.dino{opacity:0}
+.dino svg{display:block;width:clamp(70px,11vw,150px);height:auto;overflow:visible}
+body.show .dino{animation:pop 1s cubic-bezier(.2,.8,.3,1) var(--d) both}
+body.show .dino svg{animation:idle 3.2s ease-in-out calc(var(--d) + 1s) infinite}
+body.show .d1 .mv{animation:walk 7s ease-in-out 2s infinite alternate}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+
+@keyframes pop{0%{opacity:0;transform:translateY(60px) scale(.6)}60%{opacity:1;transform:translateY(-16px) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes walk{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+
+@media (max-width:760px){
+  .head{top:12vh}
+  .title{font-size:clamp(26px,8vw,40px)}
+  .quote{font-size:22px}
+  .dinos{bottom:6vh;gap:6px}
+  .dino svg{width:24vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .dino{opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil"></div>
+
+<div class="quote">Você não precisou clicar em nada para chegar até aqui.</div>
+<div class="quote">O campo se abre a cada passo.</div>
+<div class="quote">Quase lá.</div>
+<div class="quote">Tem companhia esperando no fim do caminho.</div>
+<div class="quote">Só mais um pouquinho…</div>
+
+<div id="spacer">
+  <div id="sentinel"></div>
+</div>
+
+<div id="end" aria-hidden="true">
+  <div class="clearing"></div>
+  <div class="head">
+    <h2 class="title">Parabéns, você chegou ao fim! 💜</h2>
+    <p class="sub">Obrigado por caminhar comigo.</p>
+  </div>
+  <div class="dinos">
+    <div class="dino d1" style="--d:.2s"><div class="mv">
+      <svg viewBox="0 0 120 100">
+        <path d="M16 66Q4 62 8 52" fill="none" stroke="#b9e4b0" stroke-width="8" stroke-linecap="round"/>
+        <rect x="34" y="74" width="12" height="18" rx="6" fill="#b9e4b0"/>
+        <rect x="62" y="74" width="12" height="18" rx="6" fill="#b9e4b0"/>
+        <ellipse cx="56" cy="64" rx="34" ry="22" fill="#b9e4b0"/>
+        <ellipse cx="82" cy="46" rx="16" ry="14" fill="#d8f5c8"/>
+        <circle cx="94" cy="50" r="20" fill="#b9e4b0"/>
+        <path d="M108 42L118 34L112 50Z" fill="#fff5e1"/>
+        <g class="eye"><ellipse cx="100" cy="46" rx="4.5" ry="5" fill="#2b2550"/><circle cx="101.5" cy="44" r="1.5" fill="#fff"/></g>
+        <ellipse cx="104" cy="58" rx="5" ry="3" fill="#ffb3c7"/>
+        <path d="M99 62Q103 65 107 61" fill="none" stroke="#2b2550" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div></div>
+
+    <div class="dino d2" style="--d:.45s"><div class="mv">
+      <svg viewBox="0 0 120 100">
+        <path d="M16 66Q4 62 8 52" fill="none" stroke="#cdbcf5" stroke-width="7" stroke-linecap="round"/>
+        <rect x="34" y="74" width="11" height="18" rx="5" fill="#cdbcf5"/>
+        <rect x="64" y="74" width="11" height="18" rx="5" fill="#cdbcf5"/>
+        <ellipse cx="56" cy="62" rx="38" ry="22" fill="#cdbcf5"/>
+        <path d="M26 44L31 22L38 44ZM40 42L45 18L52 42ZM54 42L60 16L66 42ZM68 42L74 22L80 42Z" fill="#f7a8c4"/>
+        <ellipse cx="100" cy="52" rx="16" ry="13" fill="#cdbcf5"/>
+        <g class="eye"><ellipse cx="104" cy="48" rx="4" ry="4.5" fill="#2b2550"/><circle cx="105.3" cy="46.5" r="1.3" fill="#fff"/></g>
+        <ellipse cx="106" cy="58" rx="4" ry="2.5" fill="#ffb3c7"/>
+        <path d="M101 62Q105 65 109 61" fill="none" stroke="#2b2550" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div></div>
+
+    <div class="dino d3" style="--d:.7s"><div class="mv">
+      <svg viewBox="0 0 110 110">
+        <path d="M22 76Q4 80 8 96" fill="none" stroke="#ffd6a5" stroke-width="9" stroke-linecap="round"/>
+        <rect x="40" y="86" width="12" height="18" rx="6" fill="#ffd6a5"/>
+        <rect x="60" y="86" width="12" height="18" rx="6" fill="#ffd6a5"/>
+        <ellipse cx="52" cy="70" rx="30" ry="22" fill="#ffd6a5"/>
+        <ellipse cx="72" cy="40" rx="24" ry="19" fill="#ffd6a5"/>
+        <ellipse cx="84" cy="54" rx="10" ry="7" fill="#ffd6a5"/>
+        <ellipse cx="70" cy="66" rx="5" ry="3" fill="#ffd6a5"/>
+        <g class="eye"><ellipse cx="84" cy="40" rx="4" ry="5" fill="#2b2550"/><circle cx="85.3" cy="38.5" r="1.3" fill="#fff"/></g>
+        <ellipse cx="88" cy="50" rx="5" ry="3" fill="#ff9fb8"/>
+        <path d="M80 56Q84 58 88 55" fill="none" stroke="#2b2550" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div></div>
+
+    <div class="dino d4" style="--d:.95s"><div class="mv">
+      <svg viewBox="0 0 110 150">
+        <path d="M12 110Q0 114 6 128" fill="none" stroke="#a8dbe8" stroke-width="8" stroke-linecap="round"/>
+        <rect x="26" y="120" width="12" height="24" rx="6" fill="#a8dbe8"/>
+        <rect x="60" y="120" width="12" height="24" rx="6" fill="#a8dbe8"/>
+        <path d="M68 104Q74 66 80 40" fill="none" stroke="#a8dbe8" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="50" cy="110" rx="38" ry="20" fill="#a8dbe8"/>
+        <circle cx="36" cy="104" r="4" fill="#8cc9da"/>
+        <circle cx="56" cy="114" r="3.5" fill="#8cc9da"/>
+        <circle cx="66" cy="100" r="3" fill="#8cc9da"/>
+        <ellipse cx="84" cy="32" rx="14" ry="10" fill="#a8dbe8"/>
+        <g class="eye"><circle cx="90" cy="29" r="3.5" fill="#2b2550"/><circle cx="91" cy="28" r="1.2" fill="#fff"/></g>
+        <ellipse cx="92" cy="38" rx="4" ry="2.5" fill="#ffb3c7"/>
+        <path d="M86 37Q90 40 94 36" fill="none" stroke="#2b2550" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div></div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const cv = document.getElementById('scene');
+const veil = document.getElementById('veil');
+const quotes = [...document.querySelectorAll('.quote')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = x => x * x * (3 - 2 * x);
+
+const TRAVEL = 90, WL = 90, MAX = 170, PET = 21;
+let active = 170, curCam = 0;
+const U = { uTime: { value: 0 } };
+
+/* ---------- renderer, cena, luz ---------- */
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x8fc4f5, 25, 110);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const camera = new THREE.PerspectiveCamera(55, 1, .1, 400);
+
+scene.add(new THREE.HemisphereLight(0xdfeeff, 0x4a6e1e, 1.1));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.4);
+sun.position.set(-30, 60, 25);
+scene.add(sun);
+
+/* ---------- textura helper ---------- */
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+/* ---------- céu em gradiente ---------- */
+const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { top: { value: new THREE.Color('#1f5fd0') }, hor: { value: new THREE.Color('#8fc4f5') } },
+  vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `uniform vec3 top; uniform vec3 hor; varying vec3 vP;
+    void main(){ float h = smoothstep(0.0, 0.55, vP.y); gl_FragColor = vec4(mix(hor, top, h), 1.0);
+    #include <colorspace_fragment>
+    }`
+}));
+scene.add(sky);
+
+/* ---------- chão, trilha de luz ---------- */
+const groundTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#4f7f22'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 5000; i++) {
+    g.fillStyle = `hsl(${rnd(70, 100)},${rnd(35, 60)}%,${rnd(18, 40)}%)`;
+    g.fillRect(rnd(0, w), rnd(0, h), 1.5, rnd(2, 7));
+  }
+});
+groundTex.repeat.set(60, 60);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ map: groundTex, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.position.z = -100;
+scene.add(ground);
+
+const trail = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 400),
+  new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: .22, depthWrite: false }));
+trail.rotation.x = -Math.PI / 2;
+trail.position.set(0, .02, -100);
+scene.add(trail);
+
+/* ---------- nuvens (sprites de bolhas suaves) ---------- */
+const cloudTex = canvasTex(256, 128, (g, w, h) => {
+  for (let i = 0; i < 14; i++) {
+    const x = w * rnd(.2, .8), y = h * rnd(.45, .7), r = h * rnd(.18, .34);
+    const gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, 'rgba(255,255,255,.95)');
+    gr.addColorStop(.6, 'rgba(255,255,255,.7)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+});
+const clouds = [];
+for (let i = 0; i < 22; i++) {
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, transparent: true, depthWrite: false, fog: false }));
+  const s = rnd(20, 50);
+  m.scale.set(s * 2.2, s, 1);
+  m.userData = { x: rnd(-260, 260), y: rnd(14, 38), dz: -rnd(60, 300), sp: rnd(.3, 1) };
+  scene.add(m);
+  clouds.push(m);
+}
+
+/* ---------- materiais com vento (vertex shader) ---------- */
+function addWind(mat) {
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uTime = U.uTime;
+    sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vec4 wpos = instanceMatrix * vec4(position, 1.0);
+      #else
+        vec4 wpos = vec4(position, 1.0);
+      #endif
+      float hgt = max(0.0, wpos.y);
+      float gust = sin(uTime*1.3 + wpos.x*0.35 + wpos.z*0.27)*0.6 + sin(uTime*2.7 + wpos.z*0.9)*0.25;
+      transformed.x += gust * 0.05 * hgt;
+      transformed.z += cos(uTime*1.1 + wpos.x*0.3) * 0.03 * hgt;`);
+  };
+  return mat;
+}
+
+/* ---------- geometrias ---------- */
+const petalGeo = (() => {
+  const g = new THREE.PlaneGeometry(.085, .2, 2, 6);
+  g.translate(0, .1, 0);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), t = p.getY(i) / .2;
+    p.setX(i, x * (1 - .55 * t));
+    p.setZ(i, t * t * .05 + Math.abs(x) * t * .12);
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+const stemGeo = new THREE.CylinderGeometry(.014, .022, 1, 6, 1);
+stemGeo.translate(0, .5, 0);
+const leafGeo = (() => {
+  const g = new THREE.PlaneGeometry(.22, .5, 1, 6);
+  g.translate(0, .25, 0);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), t = p.getY(i) / .5;
+    p.setX(i, x * (1 - .7 * t));
+    p.setZ(i, Math.abs(x) * t * .12);
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+
+/* miolo com espirais de sementes (cada semente no ângulo áureo) */
+const seedTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#3a1f0a'; g.fillRect(0, 0, w, h);
+  const N = 900;
+  for (let k = 0; k < N; k++) {
+    const r = Math.sqrt(k / N) * w * .48, th = k * 2.39996;
+    const x = w / 2 + Math.cos(th) * r, y = h / 2 + Math.sin(th) * r;
+    g.fillStyle = k % 7 ? `hsl(${rnd(22, 30)},${rnd(55, 70)}%,${rnd(14, 24)}%)` : '#8a5a25';
+    g.beginPath(); g.arc(x, y, w * (.006 + .004 * (1 - k / N)), 0, Math.PI * 2); g.fill();
+  }
+});
+
+const petalMat = addWind(new THREE.MeshStandardMaterial({ roughness: .55, side: THREE.DoubleSide, envMapIntensity: .6 }));
+const centerMat = addWind(new THREE.MeshStandardMaterial({ map: seedTex, bumpMap: seedTex, bumpScale: 2, roughness: .9, envMapIntensity: .4 }));
+const stemMat = addWind(new THREE.MeshStandardMaterial({ color: 0x3f7d1e, roughness: .7, envMapIntensity: .4 }));
+const leafMat = addWind(new THREE.MeshStandardMaterial({ color: 0x3d8a22, roughness: .6, side: THREE.DoubleSide, envMapIntensity: .5 }));
+
+const petalMesh = new THREE.InstancedMesh(petalGeo, petalMat, MAX * PET);
+const centerMesh = new THREE.InstancedMesh(new THREE.CircleGeometry(.13, 40), centerMat, MAX);
+const stemMesh = new THREE.InstancedMesh(stemGeo, stemMat, MAX);
+const leafMesh = new THREE.InstancedMesh(leafGeo, leafMat, MAX * 3);
+for (const m of [petalMesh, centerMesh, stemMesh, leafMesh]) { m.frustumCulled = false; scene.add(m); }
+
+const PETAL_COLS = ['#ffc914', '#ffd82e', '#ffb703', '#ffe066'].map(c => new THREE.Color(c));
+for (let i = 0; i < MAX; i++)
+  for (let j = 0; j < PET; j++) petalMesh.setColorAt(i * PET + j, PETAL_COLS[(i + j) % 4]);
+
+/* ---------- posicionamento dos girassóis ---------- */
+const flowers = Array.from({ length: MAX }, () => ({ u: rnd(-1, 1), z: 0, x: 0, h: 1, yaw: 0, tilt: 0 }));
+const _m = new THREE.Matrix4(), _h = new THREE.Matrix4(), _l = new THREE.Matrix4();
+const _t = new THREE.Matrix4(), _z = new THREE.Matrix4();
+const _q = new THREE.Quaternion(), _e = new THREE.Euler();
+const _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
+const ONE = new THREE.Vector3(1, 1, 1);
+
+function placeFlower(i, z) {
+  const f = flowers[i];
+  f.z = z;
+  const dist = curCam - z;
+  f.x = f.u * (2.6 + dist * .75);
+  f.h = rnd(.95, 1.45);
+  f.yaw = rnd(-.5, .5);
+  f.tilt = rnd(-.2, .12);
+
+  _q.identity();
+  stemMesh.setMatrixAt(i, _m.compose(_p.set(f.x, 0, f.z), _q, _s.set(1, f.h, 1)));
+
+  for (let k = 0; k < 3; k++) {
+    _q.setFromEuler(_e.set(-.5, f.yaw + k * 2.2 + f.u, 0));
+    leafMesh.setMatrixAt(i * 3 + k, _m.compose(_p.set(f.x, f.h * (.28 + .22 * k), f.z), _q, ONE));
+  }
+
+  _q.setFromEuler(_e.set(f.tilt, f.yaw, 0));
+  _h.compose(_p.set(f.x, f.h, f.z), _q, ONE);
+  _t.makeTranslation(0, 0, .012);
+  centerMesh.setMatrixAt(i, _l.copy(_h).multiply(_t));
+
+  for (let j = 0; j < PET; j++) {
+    const outer = j < 13;
+    const a = outer ? j * 2 * Math.PI / 13 : (j - 13) * 2 * Math.PI / 8 + Math.PI / 8;
+    const sc = outer ? 1.5 : 1.15;
+    const tilt = outer ? -.35 : -.6;
+    _t.compose(_p.set(0, .09, 0), _q.setFromEuler(_e.set(tilt, 0, 0)), _s.set(sc, sc, 1));
+    _z.makeRotationZ(a);
+    petalMesh.setMatrixAt(i * PET + j, _l.copy(_h).multiply(_z).multiply(_t));
+  }
+}
+
+for (let i = 0; i < MAX; i++) placeFlower(i, -rnd(-2, WL));
+
+function resize() {
+  const W = innerWidth, H = innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+  active = W < 760 ? 110 : 170;
+  petalMesh.count = active * PET;
+  centerMesh.count = active;
+  stemMesh.count = active;
+  leafMesh.count = active * 3;
+}
+addEventListener('resize', resize);
+resize();
+
+/* ---------- loop ---------- */
+let last = 0;
+function frame(now) {
+  const t = reduce ? 0 : now / 1000;
+  const dt = Math.min(.05, (now - last) / 1000 || 0);
+  last = now;
+  U.uTime.value = t;
+
+  const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const p = clamp(scrollY / maxS, 0, 1);
+  curCam = -p * TRAVEL;
+  camera.position.set(0, 1.7, curCam);
+  camera.lookAt(0, 1.45, curCam - 12);
+  sky.position.copy(camera.position);
+
+  let dirty = false;
+  for (let i = 0; i < active; i++) {
+    const d = curCam - flowers[i].z;
+    if (d < -2) placeFlower(i, flowers[i].z - WL);
+    else if (d > WL) placeFlower(i, flowers[i].z + WL);
+    else continue;
+    dirty = true;
+  }
+  if (dirty) {
+    petalMesh.instanceMatrix.needsUpdate = true;
+    centerMesh.instanceMatrix.needsUpdate = true;
+    stemMesh.instanceMatrix.needsUpdate = true;
+    leafMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  for (const c of clouds) {
+    const u = c.userData;
+    if (!reduce) u.x += u.sp * dt * 2;
+    if (u.x > 300) u.x -= 600;
+    c.position.set(u.x, u.y, curCam * .3 + u.dz);
+  }
+
+  veil.style.opacity = smooth(clamp((p - .8) / .12, 0, 1)) * .9;
+
+  quotes.forEach((el, i) => {
+    const c = .06 + i * .17;
+    const a = smooth(clamp(1 - Math.abs(p - c) / .07, 0, 1));
+    el.style.opacity = a;
+    el.style.transform = `translate(-50%, calc(-50% + ${(1 - a) * 24}px))`;
+  });
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- final: dinossauros aparecem ao chegar no fim ---------- */
+const io = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    document.body.classList.add('show');
+    io.disconnect();
+  }
+});
+io.observe(document.getElementById('sentinel'));
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

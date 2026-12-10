@@ -1,0 +1,57 @@
+- generic [active] [ref=e1]:
+  - navigation:
+    - link "Home" [ref=e5] [cursor=pointer]:
+      - /url: "#top"
+    - generic [ref=e8]:
+      - link "Inside the class" [ref=e9] [cursor=pointer]:
+        - /url: "#about"
+      - link "Ping us" [ref=e10] [cursor=pointer]:
+        - /url: "#contact"
+    - link "Buzz in!" [ref=e11] [cursor=pointer]:
+      - /url: "#access"
+  - main [ref=e12]:
+    - generic [ref=e13]:
+      - heading "Imagine your next site built just like this" [level=1] [ref=e14]:
+        - generic [ref=e15]: Imagine your next site
+        - generic [ref=e17]: built just like this
+      - generic [ref=e19]:
+        - paragraph [ref=e20]: Master 3D animation in just three days with our newest program
+        - link "Buzz in!" [ref=e21] [cursor=pointer]:
+          - /url: "#access"
+    - generic [ref=e25]:
+      - generic [ref=e26]: "01"
+      - generic [ref=e27]:
+        - heading "Explore this Universe of 3D Motion" [level=2] [ref=e28]: Explore thisUniverse of3D Motion
+        - paragraph [ref=e29]: Every lesson is crafted by studio veterans to equip you with the newest methods and software in 3D animation. Whether you're just starting or already a pro, our program will sharpen your skills fast.
+    - generic [ref=e31]:
+      - generic [ref=e32]: "02"
+      - heading "Claim Early Invite" [level=2] [ref=e33]: Claim EarlyInvite
+      - paragraph [ref=e34]: Get early entry to our all-new 3D animation lessons! Add your name to the waitlist and you'll be first to enroll with VIP pricing.
+    - generic [ref=e36]:
+      - generic [ref=e37]: "03"
+      - heading "Study and Build with Us!" [level=2] [ref=e38]: Study andBuild with Us!
+      - paragraph [ref=e39]: Become part of a lively hive of artists. Ship real work, get notes from expert mentors and see your concepts come alive in vivid 3D depth.
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - heading "Prepared to fly high?" [level=2] [ref=e42]
+        - link "Buzz in!" [ref=e43] [cursor=pointer]:
+          - /url: "#access"
+      - generic [ref=e47]:
+        - strong [ref=e48]: Melli_Motion
+        - text: A 3D motion academy
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - link "YouTube" [ref=e51] [cursor=pointer]:
+            - /url: "#"
+          - link "LinkedIn" [ref=e52] [cursor=pointer]:
+            - /url: "#"
+          - link "Instagram" [ref=e53] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e54]:
+          - link "Facebook" [ref=e55] [cursor=pointer]:
+            - /url: "#"
+          - link "Dribbble" [ref=e56] [cursor=pointer]:
+            - /url: "#"
+  - generic [ref=e57]:
+    - text: Made by
+    - generic [ref=e63]: Melli

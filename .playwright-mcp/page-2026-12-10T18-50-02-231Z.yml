@@ -1,0 +1,27 @@
+- generic [active] [ref=f1e1]:
+  - generic [aria-hidden]:
+    - paragraph: um caminho dourado
+    - heading [level=1]:
+      - text: Siga pelo campo
+      - generic: de girassÃ³is.
+    - generic: desÃ§a devagar
+  - generic [aria-hidden]:
+    - paragraph: VocÃª nÃ£o precisou clicar em nada para chegar atÃ© aqui.
+    - paragraph: O campo se abre a cada passo.
+    - paragraph: Quase lÃ¡.
+    - paragraph: Tem companhia esperando no fim do caminho.
+    - paragraph: SÃ³ mais um pouquinhoâ€¦
+  - main:
+    - region "Final do caminho":
+      - generic:
+        - heading "ParabÃ©ns, vocÃª chegou ao fim! ðŸ’œ" [level=2]
+        - paragraph: Obrigado por caminhar comigo.
+      - generic "FamÃlia de dinossauros fofos ao longe":
+        - generic:
+          - img "Braquiossauro fofo"
+        - generic:
+          - img "Estegossauro sorridente"
+        - generic:
+          - img "Tiranossauro tímido"
+        - generic:
+          - img "Triceratops bebê"
